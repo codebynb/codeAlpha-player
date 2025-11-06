@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NB Player</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family: 'Poppins', sans-serif;}
+  body{
+    background: radial-gradient(circle at center, #0d0d1a, #000);
+    color:#fff;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+  }
+  header{
+    text-align:center;
+    padding:15px 0;
+    font-size:22px;
+    font-weight:600;
+    letter-spacing:1px;
+    color:#00bcd4;
+  }
+  .tabs{
+    display:flex;
+    justify-content:center;
+    margin-bottom:10px;
+  }
+  .tabs button{
+    background:none;
+    border:none;
+    color:#aaa;
+    font-size:14px;
+    margin:0 10px;
+    cursor:pointer;
+    padding:5px 10px;
+    transition:0.3s;
+  }
+  .tabs button.active, .tabs button:hover{
+    color:#00bcd4;
+    transform:scale(1.1);
+  }
+  .list{
+    flex:1;
+    overflow-y:auto;
+    padding:10px;
+    scroll-behavior:smooth;
+  }
+  .item{
+    display:flex;
+    align-items:center;
+    background:rgba(255,255,255,0.05);
+    border-radius:12px;
+    margin:10px 0;
+    padding:10px;
+    transition:0.3s;
+  }
+  .item:hover{
+    background:rgba(255,255,255,0.1);
+    transform:scale(1.02);
+  }
+  .thumb{
+    width:60px;height:60px;
+    border-radius:10px;
+    overflow:hidden;
+    margin-right:15px;
+  }
+  .thumb img{
+    width:100%;height:100%;object-fit:cover;
+  }
+  .details{
+    flex:1;
+  }
+  .details h4{
+    font-size:15px;
+    margin-bottom:4px;
+  }
+  .details p{
+    font-size:12px;
+    color:#aaa;
+  }
+  .play-btn{
+    background:#00bcd4;
+    border:none;
+    border-radius:50%;
+    width:35px;
+    height:35px;
+    color:#000;
+    cursor:pointer;
+    transition:0.3s;
+  }
+  .play-btn:hover{
+    transform:scale(1.2);
+  }
+  footer{
+    background:#111;
+    padding:10px;
+    text-align:center;
+    border-top:1px solid #222;
+  }
+  audio, video{
+    width:100%;
+    outline:none;
+    border-radius:10px;
+  }
+</style>
+</head>
+<body>
+
+<header>🎵 NB Player</header>
+
+<div class="tabs">
+  <button class="active" onclick="filterList('all')">All</button>
+  <button onclick="filterList('music')">Music</button>
+  <button onclick="filterList('video')">Videos</button>
+</div>
+
+<div class="list" id="playlist">
+  <!-- Music -->
+  <div class="item" data-type="music" data-src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+    <div class="thumb"><img src="https://i.imgur.com/EZ7bL2R.jpg"></div>
+    <div class="details"><h4>Night Sky</h4><p>NB Beats</p></div>
+    <button class="play-btn" onclick="playMedia(this)">▶</button>
+  </div>
+
+  <div class="item" data-type="music" data-src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3">
+    <div class="thumb"><img src="https://i.imgur.com/cBC7hDa.jpg"></div>
+    <div class="details"><h4>Dream Lights</h4><p>NB Studio</p></div>
+    <button class="play-btn" onclick="playMedia(this)">▶</button>
+  </div>
+
+  <!-- Videos -->
+  <div class="item" data-type="video" data-src="https://www.w3schools.com/html/mov_bbb.mp4">
+    <div class="thumb"><img src="https://i.imgur.com/qSe4NQh.jpg"></div>
+    <div class="details"><h4>Ocean Waves</h4><p>NB Films</p></div>
+    <button class="play-btn" onclick="playMedia(this)">▶</button>
+  </div>
+
+  <div class="item" data-type="video" data-src="https://www.w3schools.com/html/movie.mp4">
+    <div class="thumb"><img src="https://i.imgur.com/2v3qFxA.jpg"></div>
+    <div class="details"><h4>City Nights</h4><p>NB Visuals</p></div>
+    <button class="play-btn" onclick="playMedia(this)">▶</button>
+  </div>
+</div>
+
+<footer id="playerContainer">
+  <audio id="audioPlayer" controls style="display:none;"></audio>
+  <video id="videoPlayer" controls style="display:none;" height="200"></video>
+</footer>
+
+<script>
+  const audioPlayer = document.getElementById('audioPlayer');
+  const videoPlayer = document.getElementById('videoPlayer');
+
+  function playMedia(btn){
+    const item = btn.parentElement;
+    const src = item.getAttribute('data-src');
+    const type = item.getAttribute('data-type');
+
+    if(type === 'music'){
+      videoPlayer.style.display = 'none';
+      videoPlayer.pause();
+      audioPlayer.style.display = 'block';
+      audioPlayer.src = src;
+      audioPlayer.play();
+    }else{
+      audioPlayer.style.display = 'none';
+      audioPlayer.pause();
+      videoPlayer.style.display = 'block';
+      videoPlayer.src = src;
+      videoPlayer.play();
+    }
+  }
+
+  function filterList(type){
+    document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+    event.target.classList.add('active');
+    document.querySelectorAll('.item').forEach(i=>{
+      if(type==='all'||i.dataset.type===type){
+        i.style.display='flex';
+      }else{
+        i.style.display='none';
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
